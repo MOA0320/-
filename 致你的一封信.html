@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interactive Envelope</title>
+<style>
+  body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background-color: #fff5f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* 防止花瓣滚动条 */
+  }
+  .container {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .button {
+    background-color: #ffb380; /* 淡红橙 */
+    border: none;
+    color: white;
+    padding: 0;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 120px;
+    height: 120px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  }
+  .button:hover {
+    background-color: #ff9966;
+  }
+  .envelope {
+    margin-top: 20px;
+    background-color: white;
+    border: 2px solid #ffd1b3;
+    padding: 18px;
+    border-radius: 10px;
+    width: 500px;
+    height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    position: relative;
+    z-index: 2;
+  }
+
+.envelope p {
+  white-space: pre-wrap;
+  text-align: left;
+  font-family: 'Satisfy', cursive;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #5a3e36;
+}
+  /* 花瓣样式 */
+  .petal {
+    position: fixed;
+    top: -50px;
+    background-color: pink;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 3; /* 花瓣在最上层 */
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.4;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <button class="button" onclick="toggleEnvelope()">致你</button>
+  <div id="envelope" class="envelope" style="display:none;">
+    <p>早安午安晚安！天天平安。这是我们认识的第一千天了，当然可能你看的时候并不是...但是！这是我们陪你庆祝的第三个生日啦~
+
+因为你说想要收到一封一千字的手写信，所以我出现啦！
+
+致：亲爱的你，
+
+  时间过得很快，坚韧的九重紫已经开花了，长得特别漂亮。你呢？我喜欢用九重紫形容你，因为我始终相信你是坚韧却又需要帮助的。今年的你尝试了新的职位，是否当得舒适呢？如果舒适的话，那就请继续保持这个心态。
+
+  新一年的你辛苦了。你度过了很多劫难，终于，你成功啦！我知道你压力，当然也知道你正在努力。但我想说的是，在度过劫难后一定是彩虹，请相信自己也相信未来。你的决定一点都没有错。你天生就是这块料。
+
+  2025年了，你当上了副主席，也承担了很多重要的职位。你辛苦吗？我常常想说出这句话却又觉得肉麻极了，只好托信件来问你。如果辛苦的话，要不试着好好休息吧。我永远都在等着你向我倾诉。
+
+  我们的性格好像是相似的又好像差了个十万八千里。有的时候，我感性的要死，而你却像个现实主义一样。其实我特别特别心疼你，当然我知道或许你并不需要这些心疼。不知道你还记不记得初三那年的辅导节，你当时哭的时候我真的吓到了。上课时间，我没有办法去安慰你，只好远远地看着。或许那个时候的你需要安静，需要沉默，但我觉得你最需要的是陪伴和倾诉。从前我就想说了，你太累了，你该休息一下。你应该像同龄人一样放学后在食堂和图书馆游荡，而不是在一间间课室里坐着开会。你享受那些瞬间吗？如果是的话，那恭喜你在对的轨道上走得很好。
+
+  你知道吗？你像阳光一样总是在我开始阴天时为我放晴。当然，我想说的是人不一定是完美的，只要完成你该做的就好了。也不需要牺牲自己来让其他人幸福，你永远是独一无二的，也永远是你自己。
+
+  我不太会说话，想来想去都是些老掉牙的祝福语。我只想说，你很好，也很棒。新的一年新的一岁，希望你健健康康，平平安安。我没有办法保证你将顺风顺水，我只能保证你需要我时，我尽量都在。也请你永远记住朋友是你的依靠也是你的港湾，当你需要诉苦时我会聆听，你需要陪伴我会在你身边。时间过得太快太快了，我们或许还有很多不熟悉的地方但我知道我们只需要用彼此最舒适的方式来相处就算是最好的了。
+
+1000+天的时间说短不短说长不长，我们还没能好好了解彼此就已经长大多一岁了，但还好14，15，16岁的陈昕怡身边都有我们这一群人。请高高兴兴地过完剩下的这一年，期待我们未来的表现，也期待未来的你能够比现在的你更加适应高中生活。
+
+陈昕怡，
+生日快乐。
+永远快乐。
+    </p>
+  </div>
+</div>
+<script>
+function toggleEnvelope() {
+  const env = document.getElementById('envelope');
+  env.style.display = env.style.display === 'none' ? 'block' : 'none';
+}
+
+// 花瓣生成
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.classList.add('petal');
+
+  const size = Math.random() * 8 + 8; // 花瓣大小
+  petal.style.width = `${size}px`;
+  petal.style.height = `${size * 1.5}px`;
+
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.backgroundColor = `rgba(255, 182, 193, ${Math.random() * 0.6 + 0.4})`; // 粉色系
+
+  const duration = Math.random() * 5 + 5; // 下落时间
+  petal.style.animationDuration = duration + 's';
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => {
+    petal.remove();
+  }, duration * 1000);
+}
+
+setInterval(createPetal, 300); // 每 0.3 秒生成一个花瓣
+</script>
+</body>
+</html>
